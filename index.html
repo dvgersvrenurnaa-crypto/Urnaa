@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дүгэрсүрэн Уранчимэг | Full-Stack Developer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+--bg:#07131f;
+--surface:#0f2233;
+--surface2:#142c42;
+--text:#eef7ff;
+--muted:#a8bfd3;
+--primary:#6c63ff;
+--secondary:#00c7b7;
+--accent:linear-gradient(135deg,#6c63ff,#00c7b7);
+--radius:20px;
+--shadow:0 20px 50px rgba(0,0,0,.35);
+--max:1180px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Noto Sans',sans-serif;
+background:
+radial-gradient(circle at top right,rgba(108,99,255,.16),transparent 35%),
+radial-gradient(circle at left bottom,rgba(0,199,183,.12),transparent 35%),
+var(--bg);
+color:var(--text);
+line-height:1.7;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+.container{
+width:min(92%,var(--max));
+margin:auto;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+backdrop-filter:blur(16px);
+background:rgba(7,19,31,.65);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:1.15rem;
+font-weight:800;
+letter-spacing:.5px;
+}
+
+.logo span{
+background:var(--accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+}
+
+.menu a{
+color:var(--muted);
+transition:.3s;
+font-weight:600;
+}
+
+.menu a:hover
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:60px;
+align-items:center;
+}
+
+.badge{
+display:inline-block;
+padding:8px 16px;
+border-radius:999px;
+background:rgba(108,99,255,.15);
+border:1px solid rgba(108,99,255,.35);
+color:#d7d5ff;
+margin-bottom:20px;
+}
+
+h1{
+font-size:clamp(2.8rem,6vw,5rem);
+line-height:1.05;
+margin-bottom:18px;
+}
+
+.gradient{
+background:var(--accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+font-size:1.25rem;
+color:#d7ebff;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.hero p{
+color:var(--muted);
+max-width:650px;
+}
+
+.actions{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+margin-top:34px;
+}
+
+.btn{
+padding:14px 24px;
+border-radius:999px;
+font-weight:700;
+transition:.35s;
+border:1px solid transparent;
+}
+
+.primary{
+background:var(--accent);
+}
+
+.secondary{
+border-color:rgba(255,255,255,.18);
+background:rgba(255,255,255,.05);
+}
+
+.btn:hover,
+.card:hover{
+transform:translateY(-8px);
+box-shadow:var(--shadow);
+}
+
+.hero-card{
+background:linear-gradient(180deg,var(--surface),var(--surface2));
+padding:36px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,.08);
+box-shadow:var(--shadow);
+}
+
+.hero-card h3{
+margin-bottom:16px;
+}
+
+.hero-card ul{
+list-style:none;
+}
+
+.hero-card li{
+color:var(--muted);
+margin:12px 0;
+}
+
+section{
+padding:95px 0;
+}
+
+.section-title{
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+.section-desc{
+color:var(--muted);
+max-width:720px;
+margin-bottom:42px;
+}
+
+.about{
+display:grid;
+grid-template-columns:180px 1fr;
+gap:36px;
+align-items:center;
+}
+
+.avatar{
+width:160px;
+height:160px;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:2.3rem;
+font-weight:800;
+background:var(--accent);
+color:#fff;
+box-shadow:var(--shadow);
+}
+
+.grid{
+display:grid;
+gap:26px;
+}
+
+.skills-grid{
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+.projects-grid{
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.card{
+background:var(--surface);
+border-radius:var(--radius);
+padding:24px;
+border:1px solid rgba(255,255,255,.08);
+transition:.35s;
+}
+
+.card h3{
+margin-bottom:12px;
+}
+
+.card p{
+color:var(--muted);
+}
+
+.level{
+display:inline-block;
+margin-top:16px;
+padding:6px 12px;
+border-radius:999px;
+background:rgba(0,199,183,.12);
+color:#88fff3;
+font-size:.85rem;
+font-weight:700;
+}
+
+.project{
+border-top:5px solid transparent;
+border-image:linear-gradient(90deg,#6c63ff,#00c7b7)1;
+}
+
+.tags{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin:20px 0;
+}
+
+.tag{
+padding:6px 12px;
+border-radius:999px;
+background:rgba(255,255,255,.08);
+color:#d4e6f5;
+font-size:.84rem;
+}
+
+.link{
+color:#74fff4;
+font-weight:700;
+}
+
+.contact{
+text-align:center;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.contact-links a{
+padding:14px 20px;
+border-radius:999px;
+background:var(--surface);
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.contact-links a:hover{
+transform:translateY(-6px);
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+padding:32px 20px;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+@media(max-width:860px){
+
+.hero-grid,
+.about{
+grid-template-columns:1fr;
+}
+
+.hero{
+padding:80px 0;
+min-height:auto;
+}
+
+.avatar{
+margin:auto;
+}
+
+nav{
+flex-direction:column;
+gap:14px;
+}
+
+.menu{
+justify-content:center;
+}
+
+}
+
+@media(max-width:430px){
+
+.actions{
+flex-direction:column;
+}
+
+.btn{
+text-align:center;
+}
+
+} </style>
+
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo"><span>Уранчимэг</span> · Портфолио</div>
+
+<div class="menu">
+<a href="#about">Тухай</a>
+<a href="#skills">Ур чадвар</a>
+<a href="#projects">Төслүүд</a>
+<a href="#contact">Холбоо барих</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="container hero-grid">
+
+<div>
+<div class="badge">💜 Full-Stack Developer &amp; CS Graduate</div>
+
+<h1>Сайн байна уу, би <span class="gradient">Дүгэрсүрэн Уранчимэг</span></h1>
+
+<div class="subtitle">Орчин үеийн веб бүтээгдэхүүн, хиймэл оюунтай шийдэл хөгжүүлэгч</div>
+
+<p>
+Би 2019 онд ШУТИС-ийн Компьютерийн Шинжлэх Ухааны чиглэлээр төгссөн.
+Орчин үеийн хөгжүүлэлтийн хэрэгслүүдийг ашиглан веб систем бүтээж,
+хиймэл оюуны боломжийг програм хөгжүүлэлттэй хослуулан бүтээгдэхүүнийг
+илүү хурдан, илүү чанартай хүргэхийг зорьдог.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#projects">Төслүүдийг үзэх</a>
+<a class="btn secondary" href="#contact">Холбоо барих</a>
+</div>
+</div>
+
+<div class="hero-card">
+<h3>Товч мэдээлэл</h3>
+<ul>
+<li>📍 Байршил: Увс аймаг, Монгол</li>
+<li>🎓 Компьютерийн Шинжлэх Ухааны төгсөгч</li>
+<li>💻 Full-Stack хөгжүүлэгч</li>
+<li>🤖 AI ашиглан бүтээмжийг нэмэгдүүлэх сонирхолтой</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2 class="section-title">Миний тухай</h2>
+
+<div class="about">
+<div class="avatar">ДУ</div>
+
+<div>
+<p class="section-desc">
+Шинэ технологи, цэвэр архитектур, хэрэглэгч төвтэй дизайн болон
+өндөр чанартай код бичихийг эрхэмлэдэг хөгжүүлэгч.
+Веб платформ, API, өгөгдлийн сан болон AI шийдлүүдийг нэгтгэн
+бизнесийн бодит асуудлыг шийдэх бүтээгдэхүүн хөгжүүлэх дуртай.
+Тасралтгүй суралцах, шинэ санааг бодит бүтээгдэхүүн болгох нь миний хамгийн том зорилго юм.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<h2 class="section-title">Ур чадвар</h2>
+<p class="section-desc">
+Орчин үеийн хөгжүүлэлтийн технологиудыг ашиглан найдвартай,
+өргөтгөх боломжтой систем боловсруулах туршлагатай.
+</p>
+
+<div class="grid skills-grid">
+
+<div class="card">
+<h3>Frontend хөгжүүлэлт</h3>
+<p>HTML, CSS, JavaScript ашиглан хурдан, responsive хэрэглэгчийн интерфэйс бүтээх.</p>
+<div class="level">Ахисан түвшин</div>
+</div>
+
+<div class="card">
+<h3>Backend хөгжүүлэлт</h3>
+<p>REST API, серверийн логик, өгөгдлийн сантай ажиллах.</p>
+<div class="level">Ахисан түвшин</div>
+</div>
+
+<div class="card">
+<h3>Өгөгдлийн сан</h3>
+<p>Өгөгдлийн бүтэц, оновчлол болон найдвартай мэдээллийн менежмент.</p>
+<div class="level">Дунд шат</div>
+</div>
+
+<div class="card">
+<h3>AI интеграц</h3>
+<p>Хиймэл оюун ашиглан хөгжүүлэлтийн хурд болон бүтээгдэхүүний үнэ цэнийг нэмэгдүүлэх.</p>
+<div class="level">Өсөн хөгжиж буй</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+
+<h2 class="section-title">Онцлох төслүүд</h2>
+
+<p class="section-desc">
+Суралцах болон бодит хэрэглээнд зориулсан хөгжүүлэлтийн ажлуудаас.
+</p>
+
+<div class="grid projects-grid">
+
+<div class="card project">
+<h3>Орчин үеийн веб платформ</h3>
+<p>Хурдан ажиллагаатай, хэрэглэгч төвтэй бүрэн хэмжээний веб систем.</p>
+
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+</div>
+
+<a class="link" href="https://github.com/Urnaa" target="_blank">GitHub дээр үзэх →</a>
+
+</div>
+
+<div class="card project">
+<h3>AI туслах үйлчилгээ</h3>
+<p>Хиймэл оюун ашиглан хэрэглэгчийн ажлыг автоматжуулах туршилтын бүтээгдэхүүн.</p>
+
+<div class="tags">
+<span class="tag">AI</span>
+<span class="tag">API</span>
+<span class="tag">Full-Stack</span>
+</div>
+
+<a class="link" href="https://github.com/Urnaa" target="_blank">Код үзэх →</a>
+
+</div>
+
+<div class="card project">
+<h3>Портфолио платформ</h3>
+<p>Цэвэр дизайнтай, өндөр гүйцэтгэлтэй хувь хүний танилцуулгын веб сайт.</p>
+
+<div class="tags">
+<span class="tag">Responsive</span>
+<span class="tag">UX</span>
+<span class="tag">UI</span>
+</div>
+
+<a class="link" href="https://linkedin.com/in/index.html" target="_blank">Дэлгэрэнгүй →</a>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="container contact">
+
+<h2 class="section-title">Холбоо барих</h2>
+
+<p class="section-desc" style="margin:auto;">
+Шинэ төсөл, хамтын ажиллагаа эсвэл сонирхолтой санааны талаар ярилцахад үргэлж нээлттэй.
+</p>
+
+<div class="contact-links">
+<a href="mailto:dugersurenurnaa@gmail.com">dugersurenurnaa@gmail.com</a>
+<a href="https://github.com/Urnaa" target="_blank">GitHub</a>
+<a href="https://linkedin.com/in/index.html" target="_blank">LinkedIn</a>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+Built with ❤️ at Uvs ITHub · MorningTalk · #VibeCoding
+</footer>
+
+</body>
+</html>
